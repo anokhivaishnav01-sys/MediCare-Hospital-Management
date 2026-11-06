@@ -1,0 +1,5 @@
+const mongoose=require('mongoose');
+const itemSchema=new mongoose.Schema({description:String,category:String,quantity:{type:Number,default:1},unitPrice:{type:Number,default:0}},{_id:false});
+const schema=new mongoose.Schema({invoiceNumber:{type:String,unique:true},patientId:{type:mongoose.Schema.Types.ObjectId,ref:'User',required:true},items:[itemSchema],discount:{type:Number,default:0},tax:{type:Number,default:0},total:{type:Number,default:0},paymentStatus:{type:String,enum:['unpaid','partial','paid','refunded'],default:'unpaid'},paymentMethod:{type:String,enum:['cash','card','upi','insurance','online',''],default:''},paidAmount:{type:Number,default:0},notes:String},{timestamps:true});
+schema.pre('save',function(next){if(!this.invoiceNumber)this.invoiceNumber='INV-'+Date.now().toString().slice(-8); this.total=Math.max(0,(this.items||[]).reduce((s,i)=>s+(Number(i.quantity)||0)*(Number(i.unitPrice)||0),0)-(Number(this.discount)||0)+(Number(this.tax)||0)); next();});
+module.exports=mongoose.model('Invoice',schema);

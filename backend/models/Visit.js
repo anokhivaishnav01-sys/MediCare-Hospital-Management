@@ -1,0 +1,3 @@
+const mongoose=require('mongoose');
+const schema=new mongoose.Schema({ patientId:{type:mongoose.Schema.Types.ObjectId,ref:'User',required:true}, doctorId:{type:mongoose.Schema.Types.ObjectId,ref:'User',required:true}, appointmentId:{type:mongoose.Schema.Types.ObjectId,ref:'Appointment'}, visitDate:{type:Date,default:Date.now}, chiefComplaint:String, symptoms:String, vitals:{bloodPressure:String,temperature:String,pulse:Number,weight:Number,oxygenSaturation:Number}, diagnosis:String, treatment:String, notes:String, followUpDate:Date, status:{type:String,enum:['open','completed'],default:'open'}},{timestamps:true});
+schema.index({patientId:1,visitDate:-1}); module.exports=mongoose.model('Visit',schema);
