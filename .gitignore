@@ -6,3 +6,4 @@ dist/
 .next/
 build/
 coverage/
+mongo-backup/
