@@ -75,17 +75,7 @@ Frontend runs on `http://localhost:5173`.
 
 Make sure MongoDB is running locally or update `backend/.env` with a MongoDB Atlas URI.
 
-## Demo accounts
-| Role | Email | Password |
-|---|---|---|
-| Admin | admin@medicare.com | admin123 |
-| Doctor | doctor@medicare.com | doctor123 |
-| Patient | patient@medicare.com | patient123 |
-| Receptionist | reception@medicare.com | staff123 |
-| Nurse | nurse@medicare.com | staff123 |
-| Pharmacist | pharmacy@medicare.com | staff123 |
-| Lab Technician | lab@medicare.com | staff123 |
-| Accountant | accounts@medicare.com | staff123 |
+
 
 ## Suggested interview demo
 1. Login as Admin.
